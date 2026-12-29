@@ -1,5 +1,7 @@
 local Snacks = require("snacks")
+local map = vim.keymap.set
 
+-- Setup
 Snacks.setup({
 	bigfile = { enabled = true },
 	explorer = { enabled = true },
@@ -16,6 +18,11 @@ Snacks.setup({
 		},
 	},
 })
+
+-- Explorer
+map("n", "<leader>e", function()
+	Snacks.explorer()
+end, { desc = "Toggle file explorer" })
 
 vim.api.nvim_create_autocmd("QuitPre", {
 	desc = "Close Explorer when quitting the last editor window",
@@ -41,28 +48,11 @@ vim.api.nvim_create_autocmd("QuitPre", {
 	end,
 })
 
-local map = vim.keymap.set
-
+-- Buffers
 map("n", "<leader>c", Snacks.bufdelete.delete, { desc = "Close buffer" })
 map("n", "<leader>C", Snacks.bufdelete.other, { desc = "Close other buffers" })
 
--- Give each layout its own shell.
-local function toggle_float()
-	Snacks.terminal.toggle(nil, { count = 3, win = { position = "float", border = "rounded" } })
-end
-
-map({ "n", "i", "t" }, "<C-'>", toggle_float, { desc = "Toggle floating terminal" })
-map("n", "<leader>tf", toggle_float, { desc = "Floating terminal" })
-map("n", "<leader>th", function()
-	Snacks.terminal.toggle(nil, { count = 1, win = { position = "bottom", height = 10 } })
-end, { desc = "Horizontal terminal" })
-map("n", "<leader>tv", function()
-	Snacks.terminal.toggle(nil, { count = 2, win = { position = "right", width = 80 } })
-end, { desc = "Vertical terminal" })
-
-map("n", "<leader>e", function()
-	Snacks.explorer()
-end, { desc = "Toggle file explorer" })
+-- Picker
 map("n", "<leader>ff", function()
 	Snacks.picker.files()
 end, { desc = "Find files" })
@@ -81,3 +71,23 @@ end, { desc = "Find buffers" })
 map("n", "<leader>lD", function()
 	Snacks.picker.diagnostics()
 end, { desc = "Search diagnostics" })
+
+-- Terminal
+local function toggle_float()
+	-- IDs 1 and 2 are reserved for the horizontal and vertical splits.
+	local id = vim.v.count1 + 2
+	local current = vim.b.snacks_terminal
+	if vim.v.count == 0 and current and current.id > 2 then
+		id = current.id
+	end
+	Snacks.terminal.toggle(nil, { count = id, win = { position = "float", border = "rounded" } })
+end
+
+map({ "n", "i", "t" }, "<C-'>", toggle_float, { desc = "Toggle floating terminal" })
+map("n", "<leader>tf", toggle_float, { desc = "Floating terminal" })
+map("n", "<leader>th", function()
+	Snacks.terminal.toggle(nil, { count = 1, win = { position = "bottom", height = 10 } })
+end, { desc = "Horizontal terminal" })
+map("n", "<leader>tv", function()
+	Snacks.terminal.toggle(nil, { count = 2, win = { position = "right", width = 80 } })
+end, { desc = "Vertical terminal" })
