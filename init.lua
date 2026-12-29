@@ -2,7 +2,7 @@
 
 vim.loader.enable()
 
--- require("ryoga.config.globals")
+require("ryoga.config.globals")
 -- require("ryoga.config.options")
 -- require("ryoga.config.keymaps")
 -- require("ryoga.config.autocmds")
