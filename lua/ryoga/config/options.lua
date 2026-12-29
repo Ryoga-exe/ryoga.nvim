@@ -56,7 +56,6 @@ opt.tabclose = "uselast"
 opt.completeopt:append({ "menuone", "noselect" })
 opt.infercase = true
 opt.pumheight = 10
-opt.wildignore:append("*/node_modules/*")
 
 -- Timing
 opt.timeoutlen = 500
