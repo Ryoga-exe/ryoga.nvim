@@ -1,65 +1,63 @@
-local opt = vim.opt
-
 -- UI
-opt.number = true
-opt.relativenumber = true
-opt.cursorline = true
-opt.signcolumn = "yes"
-opt.title = true
-opt.laststatus = 3
-opt.cmdheight = 0
-opt.winborder = "rounded"
-opt.scrolloff = 5
-opt.sidescrolloff = 8
-opt.fillchars:append({ eob = " " })
-opt.shortmess:append("sIc")
+vim.o.number = true
+vim.o.relativenumber = true
+vim.o.cursorline = true
+vim.o.signcolumn = "yes"
+vim.o.title = true
+vim.o.laststatus = 3
+vim.o.cmdheight = 0
+vim.o.winborder = "rounded"
+vim.o.scrolloff = 5
+vim.o.sidescrolloff = 8
+vim.opt.fillchars:append("eob: ")
+vim.opt.shortmess:append("sIc")
 
 -- Indentation
-opt.tabstop = 2
-opt.shiftwidth = 0
-opt.expandtab = true
-opt.smartindent = true
-opt.copyindent = true
-opt.preserveindent = true
-opt.shiftround = true
+vim.o.tabstop = 2
+vim.o.shiftwidth = 0
+vim.o.expandtab = true
+vim.o.smartindent = true
+vim.o.copyindent = true
+vim.o.preserveindent = true
+vim.o.shiftround = true
 
 -- Wrapping
-opt.wrap = false
-opt.linebreak = true
-opt.breakindent = true
-opt.showbreak = "↪"
+vim.o.wrap = false
+vim.o.linebreak = true
+vim.o.breakindent = true
+vim.o.showbreak = "↪"
 
 -- Search
-opt.ignorecase = true
-opt.smartcase = true
+vim.o.ignorecase = true
+vim.o.smartcase = true
 
 -- Editing
-opt.backspace:append("nostop")
-opt.clipboard = "unnamedplus"
-opt.mouse = "a"
-opt.confirm = true
-opt.virtualedit = "block"
-opt.iskeyword:append("-")
-opt.formatoptions:append("r")
+vim.opt.backspace:append("nostop")
+vim.o.clipboard = "unnamedplus"
+vim.o.mouse = "a"
+vim.o.confirm = true
+vim.o.virtualedit = "block"
+vim.opt.iskeyword:append("-")
+vim.opt.formatoptions:append("r")
 
 -- Files
-opt.swapfile = false
-opt.writebackup = false
-opt.undofile = true
+vim.o.swapfile = false
+vim.o.writebackup = false
+vim.o.undofile = true
 
 -- Windows and tabs
-opt.splitright = true
-opt.splitbelow = true
-opt.tabclose = "uselast"
+vim.o.splitright = true
+vim.o.splitbelow = true
+vim.o.tabclose = "uselast"
 
 -- Completion
-opt.completeopt:append({ "menuone", "noselect" })
-opt.infercase = true
-opt.pumheight = 10
+vim.opt.completeopt:append("menuone,noselect")
+vim.o.infercase = true
+vim.o.pumheight = 10
 
 -- Timing
-opt.timeoutlen = 500
-opt.updatetime = 300
+vim.o.timeoutlen = 500
+vim.o.updatetime = 300
 
 -- Diff
-opt.diffopt:append("algorithm:histogram")
+vim.opt.diffopt:append("algorithm:histogram")
