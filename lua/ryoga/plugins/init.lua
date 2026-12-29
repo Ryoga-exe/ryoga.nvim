@@ -6,6 +6,7 @@ vim.pack.add({
   -- UI
   { src = gh("catppuccin/nvim"), name = "catppuccin" },
   { src = gh("nvim-mini/mini.icons") },
+  { src = gh("nvim-mini/mini.statusline") },
   { src = gh("nvim-mini/mini.tabline") },
   { src = gh("folke/snacks.nvim") },
 
