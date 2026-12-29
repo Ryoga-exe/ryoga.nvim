@@ -1,74 +1,5 @@
--- Diagnostics
-local severity = vim.diagnostic.severity
-local icons = {
-  [severity.ERROR] = "",
-  [severity.WARN] = "",
-  [severity.INFO] = "",
-  [severity.HINT] = "",
-}
+require("ryoga.diagnostics")
 
-vim.diagnostic.config({
-  severity_sort = true,
-  virtual_text = { current_line = true, source = "if_many" },
-  signs = { text = icons },
-  float = {
-    source = true,
-    header = "",
-    prefix = function(diagnostic)
-      local level = diagnostic.severity
-      return icons[level] .. " ", "DiagnosticFloating" .. severity[level]
-    end,
-  },
-})
-
-vim.keymap.set("n", "<leader>ld", vim.diagnostic.open_float, { desc = "Show line diagnostics" })
-vim.keymap.set("n", "<leader>ly", function()
-  local diagnostics = vim.diagnostic.get(0, { lnum = vim.fn.line(".") - 1 })
-  if #diagnostics == 0 then
-    vim.notify("No diagnostics on this line")
-    return
-  end
-
-  local messages = vim.tbl_map(function(d)
-    return d.message
-  end, diagnostics)
-  vim.fn.setreg(vim.fn.has("clipboard") == 1 and "+" or '"', table.concat(messages, "\n"))
-  vim.notify("Copied line diagnostics")
-end, { desc = "Copy line diagnostics" })
-
--- Completion
-local function setup_completion(bufnr)
-  local opts = { buffer = bufnr, expr = true }
-
-  vim.keymap.set("i", "<Tab>", function()
-    if vim.fn.pumvisible() == 1 then
-      return "<C-n>"
-    elseif vim.snippet.active({ direction = 1 }) then
-      return "<Cmd>lua vim.snippet.jump(1)<CR>"
-    elseif vim.fn.getline("."):sub(1, vim.fn.col(".") - 1):match("%S$") then
-      return "<Cmd>lua vim.lsp.completion.get()<CR>"
-    end
-    return "<Tab>"
-  end, opts)
-
-  vim.keymap.set("i", "<S-Tab>", function()
-    if vim.fn.pumvisible() == 1 then
-      return "<C-p>"
-    elseif vim.snippet.active({ direction = -1 }) then
-      return "<Cmd>lua vim.snippet.jump(-1)<CR>"
-    end
-    return "<S-Tab>"
-  end, opts)
-
-  vim.keymap.set("i", "<CR>", function()
-    if vim.fn.pumvisible() == 1 and vim.fn.complete_info({ "selected" }).selected >= 0 then
-      return vim.keycode("<C-y>")
-    end
-    return require("mini.pairs").cr()
-  end, { buffer = bufnr, expr = true, replace_keycodes = false })
-end
-
--- LSP
 vim.lsp.codelens.enable(true)
 
 local function setup_keymaps(client, bufnr)
@@ -94,8 +25,6 @@ local function setup_keymaps(client, bufnr)
   map("inlayHint", "<leader>uh", function()
     vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
   end, "Toggle inlay hints")
-
-  map("completion", "<C-Space>", vim.lsp.completion.get, "Trigger completion", "i")
 end
 
 local function on_attach(ev)
@@ -107,8 +36,7 @@ local function on_attach(ev)
   setup_keymaps(client, ev.buf)
 
   if client:supports_method("textDocument/completion", ev.buf) then
-    setup_completion(ev.buf)
-    vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
+    require("ryoga.completion").enable(client.id, ev.buf)
   end
 end
 
@@ -118,4 +46,12 @@ require("mason").setup({
   -- Keep startup offline. Refresh the registry with :MasonUpdate.
   registry_cache = { refresh = false },
 })
-require("mason-lspconfig").setup()
+
+local servers = {}
+for _, lang in pairs(require("ryoga.languages")) do
+  vim.list_extend(servers, lang.lsp or {})
+end
+
+require("mason-lspconfig").setup({
+  automatic_enable = vim.list.unique(servers),
+})
