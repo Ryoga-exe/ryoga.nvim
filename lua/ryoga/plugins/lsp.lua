@@ -31,8 +31,6 @@ local function setup_keymaps(client, bufnr)
   map("codeAction", "<leader>la", vim.lsp.buf.code_action, "Code action", { "n", "x" })
   map("rename", "<leader>lr", vim.lsp.buf.rename, "Rename symbol")
   map("references", "<leader>lR", vim.lsp.buf.references, "Find references")
-  map("formatting", "<leader>lf", vim.lsp.buf.format, "Format buffer")
-  map("rangeFormatting", "<leader>lf", vim.lsp.buf.format, "Format selection", "x")
   map("codeLens", "<leader>lL", vim.lsp.codelens.run, "Run CodeLens")
 
   local filter = { bufnr = bufnr }

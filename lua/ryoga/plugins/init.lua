@@ -10,6 +10,7 @@ vim.pack.add({
 
   -- Editor
   { src = gh("nvim-treesitter/nvim-treesitter") },
+  { src = gh("stevearc/conform.nvim") },
 
   -- LSP
   { src = gh("neovim/nvim-lspconfig") },
@@ -21,3 +22,4 @@ require("ryoga.plugins.ui")
 require("ryoga.plugins.snacks")
 require("ryoga.plugins.treesitter")
 require("ryoga.plugins.lsp")
+require("ryoga.plugins.formatting")
