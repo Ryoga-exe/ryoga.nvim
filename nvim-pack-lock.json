@@ -3,6 +3,14 @@
     "catppuccin": {
       "rev": "0fc09c2756ba025daca0ade5134665cadd78c5c9",
       "src": "https://github.com/catppuccin/nvim"
+    },
+    "mini.icons": {
+      "rev": "a1cd71362cf7dbb60dd9cdcfbd3cda9665b2b4a4",
+      "src": "https://github.com/nvim-mini/mini.icons"
+    },
+    "snacks.nvim": {
+      "rev": "f0b53692ffae53647b2cfd2627e8d9254994fa04",
+      "src": "https://github.com/folke/snacks.nvim"
     }
   }
 }
