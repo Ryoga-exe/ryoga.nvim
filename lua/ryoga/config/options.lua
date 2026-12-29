@@ -54,6 +54,7 @@ vim.o.tabclose = "uselast"
 vim.opt.completeopt:append("menuone,noselect")
 vim.o.infercase = true
 vim.o.pumheight = 10
+vim.o.pumborder = "rounded"
 
 -- Timing
 vim.o.timeoutlen = 500
