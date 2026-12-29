@@ -7,6 +7,10 @@ map("n", "<leader>w", "<Cmd>write<CR>", { desc = "Save file" })
 
 -- Windows
 map("n", "<leader>q", "<Cmd>quit<CR>", { desc = "Quit window" })
+map("n", "<leader>uw", function()
+  vim.wo.wrap = not vim.wo.wrap
+  vim.notify(vim.wo.wrap and "Wrap enabled" or "Wrap disabled")
+end, { desc = "Toggle line wrap" })
 map("n", "<C-h>", "<C-w>h", { desc = "Go to left window" })
 map("n", "<C-j>", "<C-w>j", { desc = "Go to lower window" })
 map("n", "<C-k>", "<C-w>k", { desc = "Go to upper window" })
