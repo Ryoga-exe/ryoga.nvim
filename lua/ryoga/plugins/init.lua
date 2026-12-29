@@ -11,6 +11,7 @@ vim.pack.add({
   { src = gh("folke/snacks.nvim") },
 
   -- Editor
+  { src = gh("nvim-mini/mini.pairs") },
   { src = gh("nvim-treesitter/nvim-treesitter") },
   { src = gh("stevearc/conform.nvim") },
   { src = gh("lewis6991/gitsigns.nvim") },
@@ -23,6 +24,7 @@ vim.pack.add({
 
 require("ryoga.plugins.ui")
 require("ryoga.plugins.snacks")
+require("mini.pairs").setup()
 require("ryoga.plugins.git")
 require("ryoga.plugins.treesitter")
 require("ryoga.plugins.lsp")
