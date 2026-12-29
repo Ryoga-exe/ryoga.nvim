@@ -3,12 +3,11 @@ local map = vim.keymap.set
 
 -- Setup
 Snacks.setup({
-  bigfile = { enabled = true },
-  explorer = { enabled = true },
+  bigfile = {},
+  explorer = {},
   indent = { animate = { enabled = false } },
-  input = { enabled = true },
+  input = {},
   picker = {
-    enabled = true,
     sources = {
       explorer = {
         hidden = true,
@@ -53,24 +52,23 @@ map("n", "<leader>c", Snacks.bufdelete.delete, { desc = "Close buffer" })
 map("n", "<leader>C", Snacks.bufdelete.other, { desc = "Close other buffers" })
 
 -- Picker
-map("n", "<leader>ff", function()
-  Snacks.picker.files()
-end, { desc = "Find files" })
-map("n", "<leader>fF", function()
-  Snacks.picker.files({ hidden = true, ignored = true })
-end, { desc = "Find all files" })
-map("n", "<leader>fw", function()
-  Snacks.picker.grep()
-end, { desc = "Find words" })
-map("n", "<leader>fW", function()
-  Snacks.picker.grep({ hidden = true, ignored = true })
-end, { desc = "Find words in all files" })
-map("n", "<leader>fb", function()
-  Snacks.picker.buffers()
-end, { desc = "Find buffers" })
-map("n", "<leader>lD", function()
-  Snacks.picker.diagnostics()
-end, { desc = "Search diagnostics" })
+local function map_picker(lhs, source, desc, opts)
+  map("n", lhs, function()
+    Snacks.picker.pick(source, opts)
+  end, { desc = desc })
+end
+
+map_picker("<leader>ff", "files", "Find files")
+map_picker("<leader>fF", "files", "Find all files", { hidden = true, ignored = true })
+map_picker("<leader>fw", "grep", "Find words")
+map_picker("<leader>fW", "grep", "Find words in all files", { hidden = true, ignored = true })
+map_picker("<leader>fb", "buffers", "Find buffers")
+map_picker("<leader>lD", "diagnostics", "Search diagnostics")
+
+map_picker("<leader>gb", "git_branches", "Git branches")
+map_picker("<leader>gc", "git_log", "Git commits")
+map_picker("<leader>gC", "git_log_file", "Git commits for current file")
+map_picker("<leader>gt", "git_status", "Git status")
 
 -- Terminal
 local function toggle_float()

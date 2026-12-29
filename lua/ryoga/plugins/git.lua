@@ -1,5 +1,4 @@
 local gs = require("gitsigns")
-local picker = require("snacks").picker
 
 gs.setup({
   on_attach = function(bufnr)
@@ -26,8 +25,3 @@ gs.setup({
     end, "Reset selected lines", "x")
   end,
 })
-
-vim.keymap.set("n", "<leader>gb", picker.git_branches, { desc = "Git branches" })
-vim.keymap.set("n", "<leader>gc", picker.git_log, { desc = "Git commits" })
-vim.keymap.set("n", "<leader>gC", picker.git_log_file, { desc = "Git commits for current file" })
-vim.keymap.set("n", "<leader>gt", picker.git_status, { desc = "Git status" })
