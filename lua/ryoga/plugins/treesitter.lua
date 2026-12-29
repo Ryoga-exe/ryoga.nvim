@@ -1,3 +1,5 @@
+vim.treesitter.language.register("markdown", "mdx")
+
 vim.api.nvim_create_autocmd("FileType", {
   callback = function(ev)
     local lang = vim.treesitter.language.get_lang(ev.match)

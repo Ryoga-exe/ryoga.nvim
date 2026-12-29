@@ -39,6 +39,9 @@ vim.api.nvim_create_autocmd("QuitPre", {
 
 local map = vim.keymap.set
 
+map("n", "<leader>c", Snacks.bufdelete.delete, { desc = "Close buffer" })
+map("n", "<leader>C", Snacks.bufdelete.other, { desc = "Close other buffers" })
+
 map("n", "<leader>e", function()
   Snacks.explorer()
 end, { desc = "Toggle file explorer" })
