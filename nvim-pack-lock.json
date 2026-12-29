@@ -44,6 +44,10 @@
       "rev": "f4f7bbdd7ad17ceb77d648b023a3017656d3cbeb",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
+    "nvim-ts-autotag": {
+      "rev": "1d0a655cbb22cfd01d489bf95e990b40d075b477",
+      "src": "https://github.com/windwp/nvim-ts-autotag"
+    },
     "snacks.nvim": {
       "rev": "f0b53692ffae53647b2cfd2627e8d9254994fa04",
       "src": "https://github.com/folke/snacks.nvim"

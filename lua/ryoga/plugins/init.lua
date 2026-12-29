@@ -13,6 +13,7 @@ vim.pack.add({
   -- Editor
   { src = gh("nvim-mini/mini.pairs") },
   { src = gh("nvim-treesitter/nvim-treesitter") },
+  { src = gh("windwp/nvim-ts-autotag") },
   { src = gh("stevearc/conform.nvim") },
   { src = gh("lewis6991/gitsigns.nvim") },
 
