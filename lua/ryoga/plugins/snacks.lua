@@ -5,6 +5,7 @@ local map = vim.keymap.set
 Snacks.setup({
   bigfile = { enabled = true },
   explorer = { enabled = true },
+  indent = { animate = { enabled = false } },
   input = { enabled = true },
   picker = {
     enabled = true,
@@ -18,6 +19,9 @@ Snacks.setup({
     },
   },
 })
+
+-- Show guides even when starting with a new file, before BufReadPost.
+Snacks.indent.enable()
 
 -- Explorer
 map("n", "<leader>e", function()
