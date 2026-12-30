@@ -1,4 +1,4 @@
-require("ryoga.diagnostics")
+require("ryoga.utils.diagnostics").setup()
 
 vim.lsp.codelens.enable(true)
 
@@ -36,7 +36,7 @@ local function on_attach(ev)
   setup_keymaps(client, ev.buf)
 
   if client:supports_method("textDocument/completion", ev.buf) then
-    require("ryoga.completion").enable(client.id, ev.buf)
+    require("ryoga.utils.completion").enable(client.id, ev.buf)
   end
 end
 
