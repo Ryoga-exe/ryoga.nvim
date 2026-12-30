@@ -25,7 +25,7 @@ vim.pack.add({
 
 require("ryoga.plugins.ui")
 require("ryoga.plugins.snacks")
-require("mini.pairs").setup()
+require("ryoga.plugins.editor")
 require("ryoga.plugins.git")
 require("ryoga.plugins.treesitter")
 require("ryoga.plugins.lsp")
